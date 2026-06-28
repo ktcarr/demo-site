@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>ENSO example &#8212; WHOI Climate Data Tutorial (2025)</title>
+    <title>ENSO example &#8212; test tutorial</title>
   
   
   
@@ -16,37 +16,40 @@
     document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
     document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
   </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../../_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-<link href="../../_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-
-  
-  <link href="../../_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../../_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+  <link href="../../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="../../_static/togglebutton.css?v=13237357" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.4510f1fc1dee50b3e5859aac5469c37c29e427902b24a333a5f9fcb2f0b3ac41.css?v=be8a1c11" />
+    <link rel="stylesheet" type="text/css" href="../../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
+  <!-- So that users can add custom icons -->
+  <script src="../../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
-<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
-  <script src="../../_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
 
     <script src="../../_static/documentation_options.js?v=9eb32ce0"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=f281be69"></script>
-    <script src="../../_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
@@ -62,6 +65,7 @@
     <link rel="search" title="Search" href="../../search.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
   </head>
   
   
@@ -77,19 +81,8 @@
     <i class="fa-solid fa-arrow-up"></i>Back to top</button>
 
   
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-primary-sidebar-checkbox"/>
-  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
-  
-  <input type="checkbox"
-          class="sidebar-toggle"
-          id="pst-secondary-sidebar-checkbox"/>
-  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
-  
-  <div class="search-button__wrapper">
-    <div class="search-button__overlay"></div>
-    <div class="search-button__search-container">
+  <dialog id="pst-search-dialog">
+    
 <form class="bd-search d-flex align-items-center"
       action="../../search.html"
       method="get">
@@ -97,7 +90,6 @@
   <input type="search"
          class="form-control"
          name="q"
-         id="search-input"
          placeholder="Search this book..."
          aria-label="Search this book..."
          autocomplete="off"
@@ -105,8 +97,8 @@
          autocapitalize="off"
          spellcheck="false"/>
   <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
-</form></div>
-  </div>
+</form>
+  </dialog>
 
   <div class="pst-async-banner-revealer d-none">
   <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
@@ -124,7 +116,8 @@
       
         
       
-      <div class="bd-sidebar-primary bd-sidebar">
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
 
   
@@ -153,22 +146,18 @@
       
     
     
-    <img src="../../_static/logo2.svg" class="logo__image only-light" alt="WHOI Climate Data Tutorial (2025) - Home"/>
-    <script>document.write(`<img src="../../_static/logo2.svg" class="logo__image only-dark" alt="WHOI Climate Data Tutorial (2025) - Home"/>`);</script>
+    <img src="../../_static/logo2.svg" class="logo__image only-light" alt="test tutorial - Home"/>
+    <img src="../../_static/logo2.svg" class="logo__image only-dark pst-js-only" alt="test tutorial - Home"/>
   
   
 </a></div>
         <div class="sidebar-primary-item">
 
- <script>
- document.write(`
-   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="fa-solid fa-magnifying-glass"></i>
-    <span class="search-button__default-text">Search</span>
-    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
-   </button>
- `);
- </script></div>
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
         <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
     <div class="bd-toc-item navbar-nav active">
         
@@ -238,9 +227,14 @@
   
   
   <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
   </div>
-  
-  <div id="rtd-footer-container"></div>
 
 
       </div>
@@ -284,7 +278,7 @@
       
       
       
-      <li><a href="https://colab.research.google.com/github/ktcarr/whoi-climate-tutorial_2025/blob/main/docs/pages/single_model_ensemble/ENSO_example.ipynb" target="_blank"
+      <li><a href="https://colab.research.google.com/github/ktcarr/demo-site/blob/main/docs/pages/single_model_ensemble/ENSO_example.ipynb" target="_blank"
    class="btn btn-sm dropdown-item"
    title="Launch on Colab"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -315,7 +309,7 @@
       
       
       
-      <li><a href="https://github.com/ktcarr/whoi-climate-tutorial_2025" target="_blank"
+      <li><a href="https://github.com/ktcarr/demo-site" target="_blank"
    class="btn btn-sm btn-source-repository-button dropdown-item"
    title="Source repository"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -332,7 +326,7 @@
       
       
       
-      <li><a href="https://github.com/ktcarr/whoi-climate-tutorial_2025/issues/new?title=Issue%20on%20page%20%2Fpages/single_model_ensemble/ENSO_example.html&body=Your%20issue%20content%20here." target="_blank"
+      <li><a href="https://github.com/ktcarr/demo-site/issues/new?title=Issue%20on%20page%20%2Fpages/single_model_ensemble/ENSO_example.html&body=Your%20issue%20content%20here." target="_blank"
    class="btn btn-sm btn-source-issues-button dropdown-item"
    title="Open an issue"
    data-bs-placement="left" data-bs-toggle="tooltip"
@@ -401,7 +395,7 @@
 
 
 <button onclick="toggleFullScreen()"
-  class="btn btn-sm btn-fullscreen-button"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
   title="Fullscreen mode"
   data-bs-placement="bottom" data-bs-toggle="tooltip"
 >
@@ -415,25 +409,17 @@
 
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
-    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
-    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
-    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
-  </button>
-`);
-</script>
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
 
 
-<script>
-document.write(`
-  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
-  </button>
-`);
-</script>
-<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <span class="fa-solid fa-list"></span>
 </button>
 </div></div>
@@ -1083,130 +1069,59 @@ document.write(`
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>saving to file
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stderr highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>/var/folders/gd/xv4t6tlj16n5774zwn6ctwkh0000gn/T/ipykernel_14980/3724965358.py:358: FutureWarning: In a future version of xarray decode_timedelta will default to False rather than None. To silence this warning, set decode_timedelta to True, False, or a &#39;CFTimedeltaCoder&#39; instance.
-  data = xr.open_mfdataset(
-</pre></div>
-</div>
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>saving to file
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">OSError</span><span class="g g-Whitespace">                                   </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="c1">## Load data</span>
+<span class="ne">----&gt; </span><span class="mi">2</span> <span class="n">data_hist</span> <span class="o">=</span> <span class="n">load_ensemble</span><span class="p">(</span><span class="s2">&quot;SST&quot;</span><span class="p">,</span> <span class="s2">&quot;hist&quot;</span><span class="p">,</span> <span class="n">preprocess_func</span><span class="o">=</span><span class="n">preprocess</span><span class="p">,</span> <span class="n">save_fp</span><span class="o">=</span><span class="n">save_fp</span><span class="p">)</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="n">data_rcp</span> <span class="o">=</span> <span class="n">load_ensemble</span><span class="p">(</span><span class="s2">&quot;SST&quot;</span><span class="p">,</span> <span class="s2">&quot;rcp85&quot;</span><span class="p">,</span> <span class="n">preprocess_func</span><span class="o">=</span><span class="n">preprocess</span><span class="p">,</span> <span class="n">save_fp</span><span class="o">=</span><span class="n">save_fp</span><span class="p">)</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span> 
+<span class="g g-Whitespace">      </span><span class="mi">5</span> <span class="c1">## Optional: load into memory (warning: may be slow!)</span>
+
+<span class="nn">Cell In[2], line 459,</span> in <span class="ni">load_ensemble</span><span class="nt">(varname, simulation_type, preprocess_func, save_fp)</span>
+<span class="g g-Whitespace">    </span><span class="mi">455</span> 
+<span class="g g-Whitespace">    </span><span class="mi">456</span>         <span class="k">else</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">457</span> 
+<span class="g g-Whitespace">    </span><span class="mi">458</span>             <span class="c1">## load the data and save to file for next time</span>
+<span class="ne">--&gt; </span><span class="mi">459</span>             <span class="n">data</span> <span class="o">=</span> <span class="n">load_ensemble_helper</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">460</span> 
+<span class="g g-Whitespace">    </span><span class="mi">461</span>             <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;saving to file&quot;</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">462</span>             <span class="n">data</span><span class="o">.</span><span class="n">to_netcdf</span><span class="p">(</span><span class="n">save_fp</span><span class="p">)</span>
+
+<span class="nn">Cell In[2], line 417,</span> in <span class="ni">load_ensemble_helper</span><span class="nt">(varname, simulation_type, preprocess_func)</span>
+<span class="g g-Whitespace">    </span><span class="mi">413</span>         <span class="n">preprocess_func</span><span class="o">=</span><span class="n">preprocess_func</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">414</span>     <span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">415</span> 
+<span class="g g-Whitespace">    </span><span class="mi">416</span>     <span class="c1">## put results in list</span>
+<span class="ne">--&gt; </span><span class="mi">417</span>     <span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="n">load_simulation</span><span class="p">(</span><span class="n">member_id</span><span class="o">=</span><span class="n">i</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">)]</span>
+<span class="g g-Whitespace">    </span><span class="mi">418</span> 
+<span class="g g-Whitespace">    </span><span class="mi">419</span>     <span class="c1">## concatenate data along the &quot;ensemble&quot; dimension</span>
+<span class="g g-Whitespace">    </span><span class="mi">420</span>     <span class="n">ensemble_dim</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Index</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;member&quot;</span><span class="p">)</span>
+
+<span class="nn">Cell In[2], line 417,</span> in <span class="ni">load_ensemble_helper.&lt;locals&gt;.&lt;listcomp&gt;</span><span class="nt">(.0)</span>
+<span class="ne">--&gt; </span><span class="mi">417</span> <span class="k">def</span><span class="w"> </span><span class="nf">load_ensemble_helper</span><span class="p">(</span><span class="n">varname</span><span class="p">,</span> <span class="n">simulation_type</span><span class="p">,</span> <span class="n">preprocess_func</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="g g-Whitespace">    </span><span class="mi">418</span>     <span class="s2">&quot;&quot;&quot;</span>
+<span class="g g-Whitespace">    </span><span class="mi">419</span><span class="s2">     Load all ensemble members for given simulation type and variable.</span>
+<span class="g g-Whitespace">    </span><span class="mi">420</span><span class="s2">     Arguments:</span>
+
+<span class="nn">Cell In[2], line 358,</span> in <span class="ni">load_simulation</span><span class="nt">(varname, member_id, simulation_type, preprocess_func)</span>
+<span class="g g-Whitespace">    </span><span class="mi">354</span><span class="s2">     else:</span>
+<span class="g g-Whitespace">    </span><span class="mi">355</span><span class="s2">         print(&quot;Not a valid simulation type&quot;)</span>
+<span class="g g-Whitespace">    </span><span class="mi">356</span><span class="s2"> </span>
+<span class="g g-Whitespace">    </span><span class="mi">357</span><span class="s2">     #### 3. open the relevant datasets, applying preprocessing function</span>
+<span class="ne">--&gt; </span><span class="mi">358</span><span class="s2">     data = xr.open_mfdataset(</span>
+<span class="g g-Whitespace">    </span><span class="mi">359</span><span class="s2">         paths=data_fp.glob(file_pattern),</span>
+<span class="g g-Whitespace">    </span><span class="mi">360</span><span class="s2">         preprocess=preprocess_func,</span>
+<span class="g g-Whitespace">    </span><span class="mi">361</span><span class="s2">         chunks={&quot;time&quot;: 60},</span>
+
+<span class="nn">File ~/research/demo-site/envs/lib/python3.11/site-packages/xarray/backends/api.py:1591,</span> in <span class="ni">open_mfdataset</span><span class="nt">(paths, chunks, concat_dim, compat, preprocess, engine, data_vars, coords, combine, parallel, join, attrs_file, combine_attrs, errors, **kwargs)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1588</span><span class="s2"> paths = _find_absolute_paths(paths, engine=engine, **kwargs)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1590</span><span class="s2"> if not paths:</span>
+<span class="ne">-&gt; </span><span class="mi">1591</span><span class="s2">     raise OSError(&quot;no files to open&quot;)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1593</span><span class="s2"> paths1d: list[str | ReadBuffer]</span>
+<span class="g g-Whitespace">   </span><span class="mi">1594</span><span class="s2"> if combine == &quot;nested&quot;:</span>
+
+<span class="ne">OSError</span>: no files to open
 </pre></div>
 </div>
 </div>
@@ -1243,9 +1158,6 @@ document.write(`
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<img alt="../../_images/fefd4780c3cfd13757c0d4d32c666bdb2eb74adb5d7c62a3b209ed9a45335dd9.png" src="../../_images/fefd4780c3cfd13757c0d4d32c666bdb2eb74adb5d7c62a3b209ed9a45335dd9.png" />
 </div>
 </div>
 </section>
@@ -1298,9 +1210,6 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<img alt="../../_images/5b59a5dbaedfbd51f87281216215d510d7f33a8c0d0bd870c9baf276bd77b072.png" src="../../_images/5b59a5dbaedfbd51f87281216215d510d7f33a8c0d0bd870c9baf276bd77b072.png" />
-</div>
 </div>
 </section>
 <section id="plot-standard-dev-for-january">
@@ -1335,9 +1244,6 @@ document.write(`
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<img alt="../../_images/35efa0de6825e76841fa7bdc69ff23e42051d722f5466415e10f2284c0db4e1e.png" src="../../_images/35efa0de6825e76841fa7bdc69ff23e42051d722f5466415e10f2284c0db4e1e.png" />
 </div>
 </div>
 </section>
@@ -1390,9 +1296,6 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<img alt="../../_images/ee70670a7499f5e62cfe11feb40cc91a586a047a93bff91b27d62380fd63dcd1.png" src="../../_images/ee70670a7499f5e62cfe11feb40cc91a586a047a93bff91b27d62380fd63dcd1.png" />
-</div>
 </div>
 </section>
 <section id="plot-nino-3-4-over-time">
@@ -1424,9 +1327,6 @@ document.write(`
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<img alt="../../_images/f8553007d7c733f986a9b59dcd8dbf1ecef8c94f2561ad0a03097e99d22356be.png" src="../../_images/f8553007d7c733f986a9b59dcd8dbf1ecef8c94f2561ad0a03097e99d22356be.png" />
 </div>
 </div>
 </section>
@@ -1489,9 +1389,6 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<img alt="../../_images/5d2c456fd82fd378a97a30ebd0edc8d5fd748a498de129b1edbb37f8d7e0e036.png" src="../../_images/5d2c456fd82fd378a97a30ebd0edc8d5fd748a498de129b1edbb37f8d7e0e036.png" />
-</div>
 </div>
 <p>Compute spatial trend (trend at each gridcell)</p>
 <div class="cell docutils container">
@@ -1540,9 +1437,6 @@ document.write(`
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<img alt="../../_images/b50f04314ad8909d0864c519561f8a717883aafead57790fc2c174cbf843f5f5.png" src="../../_images/b50f04314ad8909d0864c519561f8a717883aafead57790fc2c174cbf843f5f5.png" />
 </div>
 </div>
 </section>
@@ -1643,9 +1537,6 @@ document.write(`
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<img alt="../../_images/141654bee0ff3a68d0b08f0e7c6599230daac8ca56ba943dc9a581eedec933ee.png" src="../../_images/141654bee0ff3a68d0b08f0e7c6599230daac8ca56ba943dc9a581eedec933ee.png" />
 </div>
 </div>
 </section>
@@ -1769,11 +1660,6 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<img alt="../../_images/108ccf15d20b24685dfdceec4ee757b73c85f3e6678565e68ce8b895cf3d5c00.png" src="../../_images/108ccf15d20b24685dfdceec4ee757b73c85f3e6678565e68ce8b895cf3d5c00.png" />
-<img alt="../../_images/87adb2ca4be7d031a8d7dc81c1f448f7d1d77f32c02329f9fba9dff0c85d2059.png" src="../../_images/87adb2ca4be7d031a8d7dc81c1f448f7d1d77f32c02329f9fba9dff0c85d2059.png" />
-<img alt="../../_images/1fbc5178fd4f4ca1a12659b648c17bfa75b26b2e2599312e3f75a3f27577feae.png" src="../../_images/1fbc5178fd4f4ca1a12659b648c17bfa75b26b2e2599312e3f75a3f27577feae.png" />
-</div>
 </div>
 </section>
 </section>
@@ -1819,9 +1705,6 @@ document.write(`
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<img alt="../../_images/85c4fe21a83735085e97b4341a15bd04bfa294be544fa1622396d42562f80759.png" src="../../_images/85c4fe21a83735085e97b4341a15bd04bfa294be544fa1622396d42562f80759.png" />
 </div>
 </div>
 </section>
@@ -1882,9 +1765,6 @@ document.write(`
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<img alt="../../_images/b7f3b0010eec28040999db159c228762ce3afe86c0d80d04d7f53a087ce5a8d5.png" src="../../_images/b7f3b0010eec28040999db159c228762ce3afe86c0d80d04d7f53a087ce5a8d5.png" />
 </div>
 </div>
 </section>
@@ -1952,9 +1832,6 @@ document.write(`
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
-</div>
-<div class="cell_output docutils container">
-<img alt="../../_images/a24c6bc443bd6287cf12bfca91df911be5f6dd0d5c4ac3abd5f3c744d1facc1e.png" src="../../_images/a24c6bc443bd6287cf12bfca91df911be5f6dd0d5c4ac3abd5f3c744d1facc1e.png" />
 </div>
 </div>
 </section>
@@ -2037,10 +1914,6 @@ document.write(`
 </pre></div>
 </div>
 </div>
-<div class="cell_output docutils container">
-<img alt="../../_images/b05425f5b46a6291078e6520559d4bcbbc770111e686227d53df6ce66dc6ae1c.png" src="../../_images/b05425f5b46a6291078e6520559d4bcbbc770111e686227d53df6ce66dc6ae1c.png" />
-<img alt="../../_images/683efb3f9f3fbc9ee23e2de7eab20eaa82ff17cbedfc440f5fe0ba7b0c8b9701.png" src="../../_images/683efb3f9f3fbc9ee23e2de7eab20eaa82ff17cbedfc440f5fe0ba7b0c8b9701.png" />
-</div>
 </div>
 </section>
 </section>
@@ -2083,14 +1956,16 @@ document.write(`
             
             
               
-                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
 
-  <div class="sidebar-secondary-item">
-  <div class="page-toc tocsection onthispage">
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
     <i class="fa-solid fa-list"></i> Contents
   </div>
-  <nav class="bd-toc-nav page-toc">
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#imports">Imports</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#functions">Functions</a></li>
@@ -2142,7 +2017,7 @@ document.write(`
   <div class="footer-item">
     
 <p class="component-author">
-By Theo Carr & Finn Wimberly
+By Theo Carr
 </p>
 
   </div>
@@ -2176,8 +2051,8 @@ By Theo Carr & Finn Wimberly
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script src="../../_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
-<script src="../../_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+  <script defer src="../../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
 
   <footer class="bd-footer">
   </footer>

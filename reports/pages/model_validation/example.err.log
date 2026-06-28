@@ -1,0 +1,90 @@
+Traceback (most recent call last):
+  File "/home/theo/research/demo-site/envs/lib/python3.11/site-packages/jupyter_cache/executors/utils.py", line 58, in single_nb_execution
+    executenb(
+  File "/home/theo/research/demo-site/envs/lib/python3.11/site-packages/nbclient/client.py", line 1323, in execute
+    return NotebookClient(nb=nb, resources=resources, km=km, **kwargs).execute()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/theo/research/demo-site/envs/lib/python3.11/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/theo/research/demo-site/envs/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/theo/research/demo-site/envs/lib/python3.11/site-packages/nbclient/client.py", line 709, in async_execute
+    await self.async_execute_cell(
+  File "/home/theo/research/demo-site/envs/lib/python3.11/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+    await self._check_raise_for_error(cell, cell_index, exec_reply)
+  File "/home/theo/research/demo-site/envs/lib/python3.11/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+    raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
+nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
+------------------
+## Execute data loading
+SERVER_FP = pathlib.Path("/Volumes")
+LON_RANGE = [260, 359.9]
+LAT_RANGE = [0, 70]
+LOAD_FROM_CLOUD = False
+
+## try to suppress file locking
+os.environ["HDF5_USE_FILE_LOCKING"] = "FALSE"
+
+## Load comparable datasets
+t0 = time.time()
+era5_data, cesm_data = load_comparable_datasets(
+    server_fp=SERVER_FP,
+    lon_range=LON_RANGE,
+    lat_range=LAT_RANGE,
+    member_id=10,
+    load_from_cloud=LOAD_FROM_CLOUD,
+    load_ssp370=True,
+)
+
+print(f"\nTotal loading time: {time.time() - t0:.1f} seconds")
+------------------
+
+----- stdout -----
+Loading from server...
+- ERA5: SST (ocean only)
+- CESM: SST (ocean only)
+------------------
+
+[31m---------------------------------------------------------------------------[39m
+[31mOSError[39m                                   Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[6][39m[32m, line 12[39m
+[32m      8[39m os.environ[[33m"HDF5_USE_FILE_LOCKING"[39m] = [33m"FALSE"[39m
+[32m      9[39m 
+[32m     10[39m [38;5;66;03m## Load comparable datasets[39;00m
+[32m     11[39m t0 = time.time()
+[32m---> [39m[32m12[39m era5_data, cesm_data = load_comparable_datasets(
+[32m     13[39m     server_fp=SERVER_FP,
+[32m     14[39m     lon_range=LON_RANGE,
+[32m     15[39m     lat_range=LAT_RANGE,
+
+[36mCell[39m[36m [39m[32mIn[5][39m[32m, line 70[39m, in [36mload_comparable_datasets[39m[34m(server_fp, lon_range, lat_range, member_id, load_from_cloud, load_ssp370)[39m
+[32m     66[39m         print([33m"- ERA5: SST (ocean only)"[39m)
+[32m     67[39m         print([33m"- CESM: SST (ocean only)"[39m)
+[32m     68[39m 
+[32m     69[39m         [38;5;66;03m# Load ocean-only SST data[39;00m
+[32m---> [39m[32m70[39m         era5_data = load_era5_from_server(server_fp, **kwargs)
+[32m     71[39m         cesm_data = load_cesm_from_server(
+[32m     72[39m             varname=[33m"SST"[39m, server_fp=server_fp, member_id=member_id, **kwargs
+[32m     73[39m         )
+
+[36mCell[39m[36m [39m[32mIn[3][39m[32m, line 100[39m, in [36mload_era5_from_server[39m[34m(server_fp, lon_range, lat_range)[39m
+[32m     96[39m     [38;5;66;03m## sea surface temperature (SST) filepaths[39;00m
+[32m     97[39m     era5_fp_sst = server_fp / era5_fp / pathlib.Path([33m"sea_surface_temperature"[39m)
+[32m     98[39m 
+[32m     99[39m     [38;5;66;03m## open the data[39;00m
+[32m--> [39m[32m100[39m     data = xr.open_mfdataset(era5_fp_sst.glob([33m"*.nc"[39m))[[33m"sst"[39m]
+[32m    101[39m 
+[32m    102[39m     [38;5;66;03m## convert kelvin to celsius[39;00m
+[32m    103[39m     data_celsius = data.copy() - [32m273.15[39m
+
+[36mFile [39m[32m~/research/demo-site/envs/lib/python3.11/site-packages/xarray/backends/api.py:1591[39m, in [36mopen_mfdataset[39m[34m(paths, chunks, concat_dim, compat, preprocess, engine, data_vars, coords, combine, parallel, join, attrs_file, combine_attrs, errors, **kwargs)[39m
+[32m   1588[39m paths = _find_absolute_paths(paths, engine=engine, **kwargs)
+[32m   1590[39m [38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m paths:
+[32m-> [39m[32m1591[39m     [38;5;28;01mraise[39;00m [38;5;167;01mOSError[39;00m([33m"[39m[33mno files to open[39m[33m"[39m)
+[32m   1593[39m paths1d: [38;5;28mlist[39m[[38;5;28mstr[39m | ReadBuffer]
+[32m   1594[39m [38;5;28;01mif[39;00m combine == [33m"[39m[33mnested[39m[33m"[39m:
+
+[31mOSError[39m: no files to open
+

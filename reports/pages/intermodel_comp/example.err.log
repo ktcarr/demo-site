@@ -1,26 +1,25 @@
 Traceback (most recent call last):
-  File "/Users/theo/research/whoi-climate-tutorial_2025/envs/lib/python3.11/site-packages/jupyter_cache/executors/utils.py", line 58, in single_nb_execution
+  File "/home/theo/research/demo-site/envs/lib/python3.11/site-packages/jupyter_cache/executors/utils.py", line 58, in single_nb_execution
     executenb(
-  File "/Users/theo/research/whoi-climate-tutorial_2025/envs/lib/python3.11/site-packages/nbclient/client.py", line 1319, in execute
+  File "/home/theo/research/demo-site/envs/lib/python3.11/site-packages/nbclient/client.py", line 1323, in execute
     return NotebookClient(nb=nb, resources=resources, km=km, **kwargs).execute()
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/theo/research/whoi-climate-tutorial_2025/envs/lib/python3.11/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+  File "/home/theo/research/demo-site/envs/lib/python3.11/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
     return loop.run_until_complete(inner)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/theo/research/whoi-climate-tutorial_2025/envs/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
+  File "/home/theo/research/demo-site/envs/lib/python3.11/asyncio/base_events.py", line 654, in run_until_complete
     return future.result()
            ^^^^^^^^^^^^^^^
-  File "/Users/theo/research/whoi-climate-tutorial_2025/envs/lib/python3.11/site-packages/nbclient/client.py", line 709, in async_execute
+  File "/home/theo/research/demo-site/envs/lib/python3.11/site-packages/nbclient/client.py", line 709, in async_execute
     await self.async_execute_cell(
-  File "/Users/theo/research/whoi-climate-tutorial_2025/envs/lib/python3.11/site-packages/nbclient/client.py", line 1062, in async_execute_cell
+  File "/home/theo/research/demo-site/envs/lib/python3.11/site-packages/nbclient/client.py", line 1062, in async_execute_cell
     await self._check_raise_for_error(cell, cell_index, exec_reply)
-  File "/Users/theo/research/whoi-climate-tutorial_2025/envs/lib/python3.11/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
+  File "/home/theo/research/demo-site/envs/lib/python3.11/site-packages/nbclient/client.py", line 918, in _check_raise_for_error
     raise CellExecutionError.from_cell_and_msg(cell, exec_reply_content)
 nbclient.exceptions.CellExecutionError: An error occurred while executing the following cell:
 ------------------
-## comment out this import if you are using data from Google Drive
-## (and don't have xesmf installed)
-import xesmf as xe
+## load target grid (we'll regrid to this)
+grid = load_grid(lon_range=LON_RANGE, lat_range=LAT_RANGE)
 
 ## list of (model center, model) tuples
 model_names = [
@@ -33,40 +32,70 @@ model_names = [
     ("NASA-GISS", "GISS-E2-2-G"),
 ]
 
-## get target grid
-grid = get_grid(server_fp, lon_range=[260, 360], lat_range=[10, 70])
+## specify shared keyword arguments (used for both cloud/server loading)
+shared_kwargs = dict(grid=grid, save_fp=SAVE_FP)
 
-## load data
-kwargs = dict(server_fp=server_fp, save_fp=save_fp, grid=grid, model_names=model_names)
-data = load_models(**kwargs)
+## load the data
+if LOAD_FROM_CLOUD:
+    data = load_models_from_cloud(**shared_kwargs)
 
-## swap longitude range from [0,360) to (-180, 180]
-data = swap_longitude_range(data)
-
-## make sure longitude is in ascending order
-data = sort_longitude(data)
+else:
+    data = load_models(cmip_fp=CMIP_FP, model_names=model_names, **shared_kwargs)
 ------------------
 
+----- stderr -----
+  0%|                                                                                                                                                                                                                                  | 0/7 [00:00<?, ?it/s]
+----- stderr -----
+  0%|                                                                                                                                                                                                                                  | 0/7 [00:00<?, ?it/s]
+----- stderr -----
+
+------------------
 
 [31m---------------------------------------------------------------------------[39m
-[31mIndexError[39m                                Traceback (most recent call last)
-[36mCell[39m[36m [39m[32mIn[4][39m[32m, line 17[39m
-[32m      6[39m model_names = [
-[32m      7[39m     ([33m"[39m[33mNCAR[39m[33m"[39m, [33m"[39m[33mCESM2[39m[33m"[39m),
-[32m      8[39m     ([33m"[39m[33mNCAR[39m[33m"[39m, [33m"[39m[33mCESM2-WACCM[39m[33m"[39m),
-[32m   (...)[39m[32m     13[39m     ([33m"[39m[33mNASA-GISS[39m[33m"[39m, [33m"[39m[33mGISS-E2-2-G[39m[33m"[39m),
-[32m     14[39m ]
-[32m     16[39m [38;5;66;03m## get target grid[39;00m
-[32m---> [39m[32m17[39m grid = [43mget_grid[49m[43m([49m[43mserver_fp[49m[43m,[49m[43m [49m[43mlon_range[49m[43m=[49m[43m[[49m[32;43m260[39;49m[43m,[49m[43m [49m[32;43m360[39;49m[43m][49m[43m,[49m[43m [49m[43mlat_range[49m[43m=[49m[43m[[49m[32;43m10[39;49m[43m,[49m[43m [49m[32;43m70[39;49m[43m][49m[43m)[49m
-[32m     19[39m [38;5;66;03m## load data[39;00m
-[32m     20[39m kwargs = [38;5;28mdict[39m(server_fp=server_fp, save_fp=save_fp, grid=grid, model_names=model_names)
+[31mOSError[39m                                   Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[6][39m[32m, line 23[39m
+[32m     19[39m [38;5;28;01mif[39;00m LOAD_FROM_CLOUD:
+[32m     20[39m     data = load_models_from_cloud(**shared_kwargs)
+[32m     21[39m 
+[32m     22[39m [38;5;28;01melse[39;00m:
+[32m---> [39m[32m23[39m     data = load_models(cmip_fp=CMIP_FP, model_names=model_names, **shared_kwargs)
 
-[36mCell[39m[36m [39m[32mIn[2][39m[32m, line 178[39m, in [36mget_grid[39m[34m(server_fp, lon_range, lat_range)[39m
-[32m    176[39m [38;5;66;03m## get filepath[39;00m
-[32m    177[39m fp = get_filepath(server_fp, model_center=[33m"[39m[33mNCAR[39m[33m"[39m, model=[33m"[39m[33mCESM2[39m[33m"[39m)
-[32m--> [39m[32m178[39m filename = [38;5;28;43mlist[39;49m[43m([49m[43mfp[49m[43m.[49m[43mglob[49m[43m([49m[33;43m"[39;49m[33;43m*.nc[39;49m[33;43m"[39;49m[43m)[49m[43m)[49m[43m[[49m[32;43m0[39;49m[43m][49m
-[32m    180[39m [38;5;66;03m## load first timestep for cesm2 (ignore serialization warning)[39;00m
-[32m    181[39m [38;5;28;01mwith[39;00m warnings.catch_warnings():
+[36mCell[39m[36m [39m[32mIn[3][39m[32m, line 113[39m, in [36mload_models[39m[34m(cmip_fp, save_fp, grid, model_names)[39m
+[32m    109[39m         [38;5;66;03m## unwrap model center/name[39;00m
+[32m    110[39m         model_center, model = model_name
+[32m    111[39m 
+[32m    112[39m         [38;5;66;03m## load data for the  model[39;00m
+[32m--> [39m[32m113[39m         data.append(load_model(model_center=model_center, model=model, **kwargs))
+[32m    114[39m 
+[32m    115[39m     [38;5;66;03m## merge into single dataset[39;00m
+[32m    116[39m     data = xr.merge(data).isel(year=slice([38;5;28;01mNone[39;00m, [32m150[39m))
 
-[31mIndexError[39m: list index out of range
+[36mCell[39m[36m [39m[32mIn[3][39m[32m, line 84[39m, in [36mload_model[39m[34m(cmip_fp, save_fp, grid, model_center, model)[39m
+[32m     80[39m 
+[32m     81[39m     [38;5;28;01melse[39;00m:
+[32m     82[39m 
+[32m     83[39m         [38;5;66;03m## load data from file[39;00m
+[32m---> [39m[32m84[39m         data = load_model_fromserver(
+[32m     85[39m             cmip_fp=cmip_fp,
+[32m     86[39m             grid=grid,
+[32m     87[39m             model_center=model_center,
+
+[36mCell[39m[36m [39m[32mIn[3][39m[32m, line 53[39m, in [36mload_model_fromserver[39m[34m(cmip_fp, grid, model_center, model, **load_kwargs)[39m
+[32m     49[39m 
+[32m     50[39m     [38;5;66;03m## load data (ignore serialization warning)[39;00m
+[32m     51[39m     [38;5;28;01mwith[39;00m warnings.catch_warnings():
+[32m     52[39m         warnings.simplefilter([33m"ignore"[39m, category=xr.SerializationWarning)
+[32m---> [39m[32m53[39m         data = xr.open_mfdataset(fp.glob([33m"*nc"[39m), **load_kwargs).compute()
+[32m     54[39m 
+[32m     55[39m     [38;5;66;03m## regrid[39;00m
+[32m     56[39m     [38;5;28;01mwith[39;00m warnings.catch_warnings():
+
+[36mFile [39m[32m~/research/demo-site/envs/lib/python3.11/site-packages/xarray/backends/api.py:1591[39m, in [36mopen_mfdataset[39m[34m(paths, chunks, concat_dim, compat, preprocess, engine, data_vars, coords, combine, parallel, join, attrs_file, combine_attrs, errors, **kwargs)[39m
+[32m   1588[39m paths = _find_absolute_paths(paths, engine=engine, **kwargs)
+[32m   1590[39m [38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m paths:
+[32m-> [39m[32m1591[39m     [38;5;28;01mraise[39;00m [38;5;167;01mOSError[39;00m([33m"[39m[33mno files to open[39m[33m"[39m)
+[32m   1593[39m paths1d: [38;5;28mlist[39m[[38;5;28mstr[39m | ReadBuffer]
+[32m   1594[39m [38;5;28;01mif[39;00m combine == [33m"[39m[33mnested[39m[33m"[39m:
+
+[31mOSError[39m: no files to open
 
